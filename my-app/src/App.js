@@ -1,6 +1,37 @@
-import logo from './logo.svg';
+
+import ProfileCard from './Components/ProfileCard';
 import './App.css';
-import Header from './Components/Header';
+
+const members = [
+  { id: 1, name: 'วริศราภรณ์', nickname: 'ต้นน้ำ',
+    major: 'เทคโนโลยีสารสนเทศ', favorites: ['สีฟ้า', 'แมว'] },
+  { id: 2, name: 'เพลงพิณ', nickname: 'เพลง',
+    major: 'เทคโนโลยีสารสนเทศ', favorites: ['สีชมพู', 'เล่นเกม'] },
+  { id: 3, name: 'ณัฐกฤตา', nickname: 'โอปอ',
+    major: 'เทคโนโลยีสารสนเทศ', favorites: ['สีดำ', 'ดูหนัง'] }
+];
+
+function App() {
+  return (
+    <div className="container">
+      <h1>สมาชิกกลุ่มของเรา</h1>
+      <div className="card-row">
+        {members.map((m) => (
+          <ProfileCard
+            key={m.id}
+            name={m.name}
+            nickname={m.nickname}
+            major={m.major}
+            favorites={m.favorites}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default App;
+/*import Header from './Components/Header';
 import MovieList from './Components/MovieList';
 import Footer from './Components/Footer';
 import Greeting from './Components/Greeting';
@@ -30,4 +61,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;*/
